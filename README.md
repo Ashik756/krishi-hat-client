@@ -11,17 +11,21 @@ This repository contains the **Next.js 16 client**. The Express/MongoDB API live
 | Client (this app) | https://krishi-hat-client-eight.vercel.app |
 | API server | https://krishi-hat-server-gilt.vercel.app |
 
-## Admin credentials
+## Demo credentials
 
-Real credentials are **not committed to this repository**. Set them in the server `.env` and use the same values to log in here at `/login`.
+Log in at https://krishi-hat-client-eight.vercel.app/login with these pre-seeded accounts (the same accounts are created by the server's `npm run seed`):
 
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| Admin | `<ADMIN_EMAIL>` | `<ADMIN_PASSWORD>` |
+| Role | Name | Email | Password | Notes |
+| :--- | :--- | :--- | :--- | :--- |
+| Admin | Krishi Haat Admin | `ashikurrahaman9988@gmail.com` | `Admin@1234` | Manage crops, verify operators, view all data |
+| Operator | Rafiqul Islam | `operator1@krishihaat.com` | `Operator@123` | Verified - Padma Agro Farm, Rajshahi |
+| Operator | Momena Begum | `operator2@krishihaat.com` | `Operator@123` | Verified - Haor Fresh Producers, Sylhet |
+| Buyer (User) | Nadia Rahman | `user1@krishihaat.com` | `User@1234` | Buyer account |
+| Buyer (User) | Tanvir Ahmed | `user2@krishihaat.com` | `User@1234` | Buyer account |
 
-- `<ADMIN_EMAIL>` and `<ADMIN_PASSWORD>` come from the server environment variables `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
-- The admin account is created on the server with `npm run create-admin`.
-- Buyers and operators can self-register at `/register`; new operator accounts must be verified by an admin before they can create batches.
+- Additional seeded accounts: `user3@krishihaat.com` / `User@1234`, `user4@krishihaat.com` / `User@1234`, and an unverified operator `operator3@krishihaat.com` / `Operator@123` for testing the verification flow.
+- Buyers and operators can also self-register at `/register`; new operator accounts must be verified by an admin before they can create batches.
+- Demo credentials and seed data setup are also documented in the server `README.md`.
 
 ## Key features
 
