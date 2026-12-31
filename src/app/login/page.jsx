@@ -1,0 +1,130 @@
+"use client";
+
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { authClient } from "@/lib/auth-client";
+import { Logo } from "@/components/logo";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const redirect = searchParams.get("redirect") || "";
+  const { data: session, isPending } = authClient.useSession();
+  const [form, setForm] = useState({ email: "", password: "" });
+  const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!isPending && session) {
+      // Step 3 will route to the role-specific dashboard.
+      router.replace(redirect || "/dashboard");
+    }
+  }, [isPending, session, redirect, router]);
+
+  function update(field) {
+    return (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
+  }
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    if (!form.email.trim() || !form.password) {
+      toast.error("Email and password are required");
+      return;
+    }
+    setLoading(true);
+    const { error } = await authClient.signIn.email({
+      email: form.email.trim(),
+      password: form.password,
+    });
+    setLoading(false);
+    if (error) {
+      toast.error(error.message || "Invalid email or password");
+      return;
+    }
+    toast.success("Logged in successfully");
+    router.replace(redirect || "/dashboard");
+  }
+
+  async function handleGoogle() {
+    const callbackURL = `${window.location.origin}${redirect || "/dashboard"}`;
+    const { error } = await authClient.signIn.social({ provider: "google", callbackURL });
+    if (error) toast.error(error.message || "Google login failed");
+  }
+
+  return (
+    <main className="flex min-h-screen items-center justify-center px-4 py-12">
+      <div className="w-full max-w-md">
+        <div className="mb-6 flex justify-center">
+          <Logo />
+        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>Welcome back</CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Log in to pre-order harvests or manage your farm.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="space-y-1.5">
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={form.email}
+                  onChange={update("email")}
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="password">Password</Label>
+                <Input
+                  id="password"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="••••••••"
+                  value={form.password}
+                  onChange={update("password")}
+                />
+              </div>
+              <Button type="submit" className="w-full" disabled={loading}>
+                {loading ? "Logging in..." : "Login"}
+              </Button>
+            </form>
+
+            <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
+              or
+              <span className="h-px flex-1 bg-border" />
+            </div>
+
+            <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
+              Continue with Google
+            </Button>
+
+            <p className="mt-6 text-center text-sm text-muted-foreground">
+              New to KrishiHaat?{" "}
+              <Link href="/register" className="font-semibold text-primary hover:underline">
+                Create an account
+              </Link>
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+    </main>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<main className="p-12 text-center">Loading...</main>}>
+      <LoginForm />
+    </Suspense>
+  );
+}

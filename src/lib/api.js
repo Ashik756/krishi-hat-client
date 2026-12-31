@@ -1,13 +1,22 @@
+import { getJwt } from "./auth-client";
+
 export const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
 
 export async function apiFetch(path, options = {}) {
-  const isFormData = options.body instanceof FormData;
-  const headers = { ...(options.headers || {}) };
+  const { auth = true, ...fetchOptions } = options;
+  const headers = { ...(fetchOptions.headers || {}) };
+  const isFormData = fetchOptions.body instanceof FormData;
+
   if (!isFormData && !headers["Content-Type"]) {
     headers["Content-Type"] = "application/json";
   }
 
-  const res = await fetch(`${API_URL}${path}`, { ...options, headers });
+  if (auth) {
+    const token = await getJwt();
+    if (token) headers.Authorization = `Bearer ${token}`;
+  }
+
+  const res = await fetch(`${API_URL}${path}`, { ...fetchOptions, headers });
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
