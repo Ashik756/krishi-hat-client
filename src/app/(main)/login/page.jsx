@@ -57,7 +57,7 @@ function LoginForm() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex items-center justify-center px-4 py-12 sm:py-16">
       <div className="w-full max-w-md">
         <div className="mb-6 flex justify-center">
           <Logo />
@@ -117,13 +117,13 @@ function LoginForm() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </div>
   );
 }
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<main className="p-12 text-center">Loading...</main>}>
+    <Suspense fallback={<div className="p-12 text-center">Loading...</div>}>
       <LoginForm />
     </Suspense>
   );

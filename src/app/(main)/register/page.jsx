@@ -91,7 +91,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center px-4 py-12">
+    <div className="flex items-center justify-center px-4 py-12 sm:py-16">
       <div className="w-full max-w-lg">
         <div className="mb-6 flex justify-center">
           <Logo />
@@ -188,6 +188,6 @@ export default function RegisterPage() {
           </CardContent>
         </Card>
       </div>
-    </main>
+    </div>
   );
 }
