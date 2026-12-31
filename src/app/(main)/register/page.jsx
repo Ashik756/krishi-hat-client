@@ -61,6 +61,12 @@ export default function RegisterPage() {
     return (e) => setForm((prev) => ({ ...prev, [field]: e.target.value }));
   }
 
+  async function handleGoogle() {
+    const callbackURL = `${window.location.origin}/dashboard`;
+    const { error } = await authClient.signIn.social({ provider: "google", callbackURL });
+    if (error) toast.error(error.message || "Google login failed");
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     const nextErrors = validate(form);
@@ -178,6 +184,16 @@ export default function RegisterPage() {
                 {loading ? "Creating account..." : "Register"}
               </Button>
             </form>
+
+            <div className="my-4 flex items-center gap-3 text-xs text-muted-foreground">
+              <span className="h-px flex-1 bg-border" />
+              or
+              <span className="h-px flex-1 bg-border" />
+            </div>
+
+            <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
+              Continue with Google
+            </Button>
 
             <p className="mt-6 text-center text-sm text-muted-foreground">
               Already have an account?{" "}
