@@ -79,10 +79,12 @@ export default function DashboardShell({ children }) {
     }
   }, [isPending, user, pathname, router]);
 
-  if (isPending || !user) {
+  if (!user) {
     return (
       <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
-        Loading dashboard...
+        {/* Keep children mounted so Next.js can validate instant navigation. */}
+        <div className="hidden">{children}</div>
+        {isPending ? "Loading dashboard..." : "Redirecting to login..."}
       </div>
     );
   }
@@ -217,7 +219,7 @@ export default function DashboardShell({ children }) {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
-          {forbidden ? (
+          {forbidden && (
             <div className="mx-auto mt-10 max-w-md rounded-lg border border-border bg-white p-8 text-center shadow-card">
               <h1 className="text-3xl font-bold">403 Forbidden</h1>
               <p className="mt-2 text-sm text-muted-foreground">
@@ -227,9 +229,8 @@ export default function DashboardShell({ children }) {
                 <Button>Go to my dashboard</Button>
               </Link>
             </div>
-          ) : (
-            children
           )}
+          <div className={forbidden ? "hidden" : undefined}>{children}</div>
         </main>
       </div>
     </div>
