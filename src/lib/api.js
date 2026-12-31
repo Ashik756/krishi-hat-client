@@ -11,12 +11,17 @@ export async function apiFetch(path, options = {}) {
     headers["Content-Type"] = "application/json";
   }
 
+  let body = fetchOptions.body;
+  if (body && typeof body === "object" && !isFormData) {
+    body = JSON.stringify(body);
+  }
+
   if (auth) {
     const token = await getJwt();
     if (token) headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(`${API_URL}${path}`, { ...fetchOptions, headers });
+  const res = await fetch(`${API_URL}${path}`, { ...fetchOptions, body, headers });
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
