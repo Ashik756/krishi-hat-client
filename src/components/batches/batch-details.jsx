@@ -11,12 +11,12 @@ import {
   FaSeedling,
   FaTractor,
 } from "react-icons/fa6";
-import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatNumber, formatTaka } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { StatusBadge } from "@/components/status-badge";
+import { OrderModal } from "@/components/orders/order-modal";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -39,6 +39,7 @@ export function BatchDetails({ id }) {
   const [error, setError] = useState("");
   const [missing, setMissing] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
+  const [orderOpen, setOrderOpen] = useState(false);
   const { data: session, isPending: sessionPending } = authClient.useSession();
   const user = session?.user;
 
@@ -162,11 +163,7 @@ export function BatchDetails({ id }) {
     disabledReason = "Only buyers can place orders.";
   } else {
     orderAction = (
-      <button
-        type="button"
-        onClick={() => toast.info("Order placement opens in the next step.")}
-        className={PRIMARY_BUTTON}
-      >
+      <button type="button" onClick={() => setOrderOpen(true)} className={PRIMARY_BUTTON}>
         <FaCartShopping className="h-4 w-4" />
         Pre-order Now
       </button>
@@ -358,6 +355,15 @@ export function BatchDetails({ id }) {
           </p>
         </aside>
       </div>
+
+      {orderOpen && user && (
+        <OrderModal
+          batch={batch}
+          user={user}
+          onOpenChange={setOrderOpen}
+          onStockChanged={() => setReloadKey((key) => key + 1)}
+        />
+      )}
     </div>
   );
 }

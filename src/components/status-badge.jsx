@@ -21,7 +21,7 @@ function labelFor(status) {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export function StatusBadge({ status, className }) {
+export function StatusBadge({ status, label, className }) {
   if (!status) return null;
   return (
     <span
@@ -31,7 +31,7 @@ export function StatusBadge({ status, className }) {
         className,
       )}
     >
-      {labelFor(status)}
+      {label || labelFor(status)}
     </span>
   );
 }
