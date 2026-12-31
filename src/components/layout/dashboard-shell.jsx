@@ -219,6 +219,12 @@ export default function DashboardShell({ children }) {
         </header>
 
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
+          {role === "operator" && !user.isVerified && !forbidden && (
+            <div className="mb-5 rounded-md border border-accent/50 bg-accent-container px-4 py-3 text-sm font-semibold text-on-accent-container">
+              Your account is waiting for admin verification. You can create batches after you
+              are verified.
+            </div>
+          )}
           {forbidden && (
             <div className="mx-auto mt-10 max-w-md rounded-lg border border-border bg-white p-8 text-center shadow-card">
               <h1 className="text-3xl font-bold">403 Forbidden</h1>
