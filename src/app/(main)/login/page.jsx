@@ -11,6 +11,28 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+
+function LoginFallback() {
+  return (
+    <div className="flex items-center justify-center px-4 py-12 sm:py-16">
+      <div className="w-full max-w-md">
+        <div className="mb-6 flex justify-center">
+          <Logo />
+        </div>
+        <div className="rounded-lg border border-border/70 bg-white p-6 shadow-card">
+          <Skeleton className="h-7 w-44" />
+          <Skeleton className="mt-2 h-4 w-64 max-w-full" />
+          <div className="mt-6 space-y-4">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function LoginForm() {
   const router = useRouter();
@@ -22,7 +44,6 @@ function LoginForm() {
 
   useEffect(() => {
     if (!isPending && session) {
-      // Step 3 will route to the role-specific dashboard.
       router.replace(redirect || "/dashboard");
     }
   }, [isPending, session, redirect, router]);
@@ -125,7 +146,7 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="p-12 text-center">Loading...</div>}>
+    <Suspense fallback={<LoginFallback />}>
       <LoginForm />
     </Suspense>
   );

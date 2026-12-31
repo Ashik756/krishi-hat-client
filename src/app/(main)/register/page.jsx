@@ -52,10 +52,7 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!isPending && session) {
-      // Step 3 will route to the role-specific dashboard.
-      router.replace("/dashboard");
-    }
+    if (!isPending && session) router.replace("/dashboard");
   }, [isPending, session, router]);
 
   function update(field) {

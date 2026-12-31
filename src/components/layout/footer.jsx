@@ -22,18 +22,42 @@ export default function Footer() {
           <p className="max-w-xs text-sm leading-6 text-muted-foreground">
             Fresh, traceable harvests straight from verified Bangladeshi farmer groups to your home.
           </p>
-          <div className="flex items-center gap-3 text-muted-foreground">
-            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X" className="hover:text-primary">
-              <FaXTwitter className="h-4 w-4" />
+          <div className="flex items-center gap-2.5 text-muted-foreground">
+            <a
+              href="https://x.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="X"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+            >
+              <FaXTwitter className="h-3.5 w-3.5" />
             </a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer" aria-label="Facebook" className="hover:text-primary">
-              <FaFacebookF className="h-4 w-4" />
+            <a
+              href="https://facebook.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+            >
+              <FaFacebookF className="h-3.5 w-3.5" />
             </a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer" aria-label="Instagram" className="hover:text-primary">
-              <FaInstagram className="h-4 w-4" />
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+            >
+              <FaInstagram className="h-3.5 w-3.5" />
             </a>
-            <a href="https://youtube.com" target="_blank" rel="noreferrer" aria-label="YouTube" className="hover:text-primary">
-              <FaYoutube className="h-4 w-4" />
+            <a
+              href="https://youtube.com"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-white text-foreground/80 transition-colors hover:border-primary hover:text-primary"
+            >
+              <FaYoutube className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
@@ -68,7 +92,7 @@ export default function Footer() {
         <div>
           <h4 className="text-base font-bold">Contact</h4>
           <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-            <li>hello@krishihaat.com</li>
+            <li>hello@krishihaat.bd</li>
             <li>+880 1711-004820</li>
             <li>House 24, Road 11, Banani, Dhaka 1213</li>
           </ul>

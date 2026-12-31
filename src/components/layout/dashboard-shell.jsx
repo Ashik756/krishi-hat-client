@@ -21,6 +21,7 @@ import { Logo } from "@/components/logo";
 import { RoleBadge } from "@/components/role-badge";
 import { UserAvatar } from "@/components/user-avatar";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { DashboardAccessContext } from "./dashboard-access";
 
 const ROLE_SECTIONS = ["user", "operator", "admin"];
@@ -90,14 +91,51 @@ export default function DashboardShell({ children }) {
 
   if (!user) {
     return (
-      <div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">
+      <DashboardAccessContext.Provider value={access}>
         {/* Keep children mounted so Next.js can validate instant navigation. Their API calls
             stay idle because `ready` is false in this state. */}
-        <DashboardAccessContext.Provider value={access}>
-          <div className="hidden">{children}</div>
-        </DashboardAccessContext.Provider>
-        {isPending ? "Loading dashboard..." : "Redirecting to login..."}
-      </div>
+        <div className="hidden">{children}</div>
+        <div className="flex min-h-screen bg-background" aria-busy="true">
+          <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-border/70 bg-white p-3 md:flex">
+            <div className="mb-4 flex h-12 items-center px-1">
+              <Logo />
+            </div>
+            <div className="flex-1 space-y-2">
+              {Array.from({ length: 6 }).map((_, index) => (
+                <Skeleton key={index} className="h-10 w-full rounded-md" />
+              ))}
+            </div>
+            <Skeleton className="mt-4 h-10 w-full rounded-md" />
+          </aside>
+          <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+            <header className="flex h-16 items-center justify-between gap-3 border-b border-border/70 bg-white/95 px-4 sm:px-6">
+              <Skeleton className="h-4 w-40 max-w-[45%]" />
+              <div className="flex items-center gap-3">
+                <Skeleton className="h-9 w-20 rounded-md" />
+                <Skeleton className="h-9 w-9 rounded-full" />
+                <div className="hidden space-y-1.5 sm:block">
+                  <Skeleton className="h-3.5 w-24" />
+                  <Skeleton className="h-4 w-14 rounded-full" />
+                </div>
+              </div>
+            </header>
+            <main className="flex-1 p-4 sm:p-6 lg:p-8">
+              <p className="sr-only">{isPending ? "Loading dashboard" : "Redirecting to login"}</p>
+              <Skeleton className="h-8 w-56 max-w-full" />
+              <Skeleton className="mt-2 h-4 w-80 max-w-full" />
+              <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                {Array.from({ length: 4 }).map((_, index) => (
+                  <Skeleton key={index} className="h-32 w-full rounded-lg" />
+                ))}
+              </div>
+              <div className="mt-6 grid items-start gap-6 lg:grid-cols-3">
+                <Skeleton className="h-80 w-full rounded-lg lg:col-span-2" />
+                <Skeleton className="h-80 w-full rounded-lg" />
+              </div>
+            </main>
+          </div>
+        </div>
+      </DashboardAccessContext.Provider>
     );
   }
 
