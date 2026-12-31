@@ -102,7 +102,7 @@ export default function Footer() {
       <div className="border-t border-border/70">
         <div className="mx-auto flex w-full max-w-7xl flex-col justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row sm:px-6">
           <p>© <Suspense fallback="2026"><Year /></Suspense> KrishiHaat. All rights reserved.</p>
-          <p>All prices in BDT (৳) per kilogram.</p>
+          <p>Secure payments via SSLCommerz · Verified farmer groups only.</p>
         </div>
       </div>
     </footer>

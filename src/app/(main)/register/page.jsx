@@ -127,7 +127,14 @@ export default function RegisterPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="password">Password</Label>
-                  <Input id="password" type="password" value={form.password} onChange={update("password")} placeholder="••••••••" />
+                  <Input
+                    id="password"
+                    type="password"
+                    autoComplete="new-password"
+                    value={form.password}
+                    onChange={update("password")}
+                    placeholder="Min. 6 chars, Aa + lowercase"
+                  />
                   <FieldError message={errors.password} />
                 </div>
                 <div className="space-y-1.5">

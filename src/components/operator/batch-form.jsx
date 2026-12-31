@@ -23,11 +23,24 @@ function toDateInput(value) {
   return date.toISOString().slice(0, 10);
 }
 
+const EMPTY_FORM = {
+  cropId: "",
+  title: "",
+  description: "",
+  image: "",
+  district: "",
+  harvestDate: "",
+  totalKg: "",
+  pricePerKg: "",
+  minOrderKg: "",
+  deliveryCharge: "",
+};
+
 export function BatchForm({ crops = [], initialBatch = null, user, onSaved, onCancel }) {
   const isEdit = !!initialBatch;
   const soldKg = isEdit ? Math.max(0, initialBatch.totalKg - initialBatch.availableKg) : 0;
 
-  const [form, setForm] = useState({
+  const [form, setForm] = useState(() => ({
     cropId: initialBatch?.cropId || "",
     title: initialBatch?.title || "",
     description: initialBatch?.description || "",
@@ -38,7 +51,7 @@ export function BatchForm({ crops = [], initialBatch = null, user, onSaved, onCa
     pricePerKg: initialBatch?.pricePerKg ?? "",
     minOrderKg: initialBatch?.minOrderKg ?? "",
     deliveryCharge: initialBatch?.deliveryCharge ?? "",
-  });
+  }));
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
 
@@ -108,6 +121,10 @@ export function BatchForm({ crops = [], initialBatch = null, user, onSaved, onCa
         ? await apiFetch(`/api/batches/${initialBatch._id}`, { method: "PATCH", body: payload })
         : await apiFetch("/api/batches", { method: "POST", body: payload });
       toast.success(isEdit ? "Batch updated" : "Batch created");
+      if (!isEdit) {
+        setForm(EMPTY_FORM);
+        setErrors({});
+      }
       onSaved?.(saved);
     } catch (err) {
       toast.error(err.message || "Could not save batch");

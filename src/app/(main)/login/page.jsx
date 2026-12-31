@@ -118,7 +118,7 @@ function LoginForm() {
                   id="password"
                   type="password"
                   autoComplete="current-password"
-                  placeholder="••••••••"
+                  placeholder="Enter your password"
                   value={form.password}
                   onChange={update("password")}
                 />
