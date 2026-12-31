@@ -17,6 +17,7 @@ import { formatDate, formatNumber, formatTaka } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 function SummaryCard({ icon: Icon, label, value }) {
   return (
@@ -31,12 +32,13 @@ function SummaryCard({ icon: Icon, label, value }) {
 }
 
 export default function BatchOrdersPage() {
+  const { ready } = useDashboardAccess();
   const { id } = useParams();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    if (!id) return;
+    if (!ready || !id) return;
     let cancelled = false;
     apiFetch(`/api/batches/${id}/orders`)
       .then((res) => {
@@ -51,7 +53,7 @@ export default function BatchOrdersPage() {
     return () => {
       cancelled = true;
     };
-  }, [id]);
+  }, [id, ready]);
 
   if (!data && !error) {
     return (

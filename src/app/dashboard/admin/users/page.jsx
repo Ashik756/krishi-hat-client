@@ -10,6 +10,7 @@ import { UserAvatar } from "@/components/user-avatar";
 import { RoleBadge } from "@/components/role-badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 const ROLE_FILTERS = [
   { label: "All Users", value: "all" },
@@ -19,12 +20,14 @@ const ROLE_FILTERS = [
 ];
 
 export default function AdminUsersPage() {
+  const { ready } = useDashboardAccess();
   const [roleFilter, setRoleFilter] = useState("all");
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [updatingId, setUpdatingId] = useState(null);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch(`/api/admin/users?role=${encodeURIComponent(roleFilter)}`)
       .then((data) => {
@@ -39,7 +42,7 @@ export default function AdminUsersPage() {
     return () => {
       cancelled = true;
     };
-  }, [roleFilter]);
+  }, [roleFilter, ready]);
 
   async function handleVerification(user) {
     setUpdatingId(user._id);

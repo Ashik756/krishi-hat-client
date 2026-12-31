@@ -19,6 +19,7 @@ import { EmptyState } from "@/components/dashboard/empty-state";
 import { AdminRevenueChart } from "@/components/dashboard/admin-revenue-chart";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 function AdminOverviewSkeleton() {
   return (
@@ -49,12 +50,14 @@ function AdminOverviewSkeleton() {
 }
 
 export default function AdminOverviewPage() {
+  const { ready } = useDashboardAccess();
   const [stats, setStats] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/admin/stats")
       .then((data) => {
@@ -72,7 +75,7 @@ export default function AdminOverviewPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);

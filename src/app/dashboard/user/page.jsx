@@ -16,6 +16,7 @@ import { authClient } from "@/lib/auth-client";
 import { apiFetch } from "@/lib/api";
 import { formatDate, formatNumber, formatTaka } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 import { DashboardHeader } from "@/components/dashboard/page-header";
 import { StatCard, StatCardsSkeleton } from "@/components/dashboard/stat-card";
 import { EmptyState } from "@/components/dashboard/empty-state";
@@ -62,6 +63,7 @@ function OverviewSkeleton() {
 }
 
 export default function BuyerOverviewPage() {
+  const { ready } = useDashboardAccess();
   const { data: session } = authClient.useSession();
   const user = session?.user;
   const [data, setData] = useState(null);
@@ -70,6 +72,7 @@ export default function BuyerOverviewPage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     Promise.all([
       apiFetch("/api/orders/my/stats"),
@@ -91,7 +94,7 @@ export default function BuyerOverviewPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);

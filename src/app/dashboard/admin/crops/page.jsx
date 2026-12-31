@@ -16,6 +16,7 @@ import { Modal } from "@/components/ui/modal";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ImageUpload } from "@/components/image-upload";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 const EMPTY_FORM = {
   name: "",
@@ -27,6 +28,7 @@ const EMPTY_FORM = {
 };
 
 export default function AdminCropsPage() {
+  const { ready } = useDashboardAccess();
   const [crops, setCrops] = useState([]);
   const [loading, setLoading] = useState(true);
   const [formOpen, setFormOpen] = useState(false);
@@ -39,6 +41,7 @@ export default function AdminCropsPage() {
   const [togglingId, setTogglingId] = useState(null);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/crops/all")
       .then((data) => {
@@ -53,7 +56,7 @@ export default function AdminCropsPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [ready]);
 
   function openAdd() {
     setEditingId(null);

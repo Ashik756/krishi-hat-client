@@ -17,6 +17,7 @@ import { FilterTabs } from "@/components/dashboard/filter-tabs";
 import { EmptyState } from "@/components/dashboard/empty-state";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 const STATUS_FILTERS = [
   { label: "All", value: "all" },
@@ -61,6 +62,7 @@ function BatchesSkeleton() {
 }
 
 export default function AdminBatchesPage() {
+  const { ready } = useDashboardAccess();
   const [statusFilter, setStatusFilter] = useState("all");
   const [search, setSearch] = useState("");
   const [query, setQuery] = useState("");
@@ -76,6 +78,7 @@ export default function AdminBatchesPage() {
   }, [search]);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     const params = new URLSearchParams();
     if (statusFilter !== "all") params.set("status", statusFilter);
@@ -99,7 +102,7 @@ export default function AdminBatchesPage() {
     return () => {
       cancelled = true;
     };
-  }, [statusFilter, query, reloadKey]);
+  }, [statusFilter, query, reloadKey, ready]);
 
   function changeStatus(next) {
     if (next === statusFilter) return;

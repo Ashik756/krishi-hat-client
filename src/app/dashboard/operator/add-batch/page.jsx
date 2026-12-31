@@ -10,18 +10,19 @@ import { apiFetch } from "@/lib/api";
 import { BatchForm } from "@/components/operator/batch-form";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 export default function AddBatchPage() {
   const router = useRouter();
+  const { ready } = useDashboardAccess();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
   const verified = user?.isVerified === true;
   const [crops, setCrops] = useState([]);
   const [loading, setLoading] = useState(true);
-  const userEmail = user?.email;
 
   useEffect(() => {
-    if (isPending || !userEmail || !verified) return;
+    if (!ready || !verified) return;
     let cancelled = false;
     apiFetch("/api/crops", { auth: false })
       .then((data) => {
@@ -36,7 +37,7 @@ export default function AddBatchPage() {
     return () => {
       cancelled = true;
     };
-  }, [isPending, userEmail, verified]);
+  }, [ready, verified]);
 
   if (isPending) {
     return (

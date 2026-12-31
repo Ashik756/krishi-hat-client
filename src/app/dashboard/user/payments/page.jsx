@@ -19,6 +19,7 @@ import { DashboardHeader } from "@/components/dashboard/page-header";
 import { StatCard, StatCardsSkeleton } from "@/components/dashboard/stat-card";
 import { FilterTabs } from "@/components/dashboard/filter-tabs";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -50,6 +51,7 @@ function PaymentsSkeleton() {
 }
 
 export default function BuyerPaymentsPage() {
+  const { ready } = useDashboardAccess();
   const [payments, setPayments] = useState([]);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -59,6 +61,7 @@ export default function BuyerPaymentsPage() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     Promise.all([apiFetch("/api/payments/my"), apiFetch("/api/orders/my")])
       .then(([paymentList, orderList]) => {
@@ -78,7 +81,7 @@ export default function BuyerPaymentsPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);

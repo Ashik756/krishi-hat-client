@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 const ROLE_LABELS = {
   user: "User (Buyer)",
@@ -100,6 +101,7 @@ function ProfileSkeleton() {
 }
 
 export default function ProfilePage() {
+  const { ready } = useDashboardAccess();
   const { data: session } = authClient.useSession();
   const sessionUser = session?.user;
   const fileInputRef = useRef(null);
@@ -115,6 +117,7 @@ export default function ProfilePage() {
   const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/users/me")
       .then((data) => {
@@ -135,7 +138,7 @@ export default function ProfilePage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);

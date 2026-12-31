@@ -17,6 +17,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { DashboardHeader } from "@/components/dashboard/page-header";
 import { StatCard, StatCardsSkeleton } from "@/components/dashboard/stat-card";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -59,6 +60,7 @@ function OperatorOverviewSkeleton() {
 }
 
 export default function OperatorOverviewPage() {
+  const { ready } = useDashboardAccess();
   const { data: session } = authClient.useSession();
   const user = session?.user;
   const [stats, setStats] = useState(null);
@@ -67,6 +69,7 @@ export default function OperatorOverviewPage() {
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/operator/stats")
       .then((data) => {
@@ -84,7 +87,7 @@ export default function OperatorOverviewPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);

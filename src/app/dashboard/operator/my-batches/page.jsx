@@ -21,6 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 
 const CONFIRM_COPY = {
   dispatched: {
@@ -52,6 +53,7 @@ const CONFIRM_COPY = {
 };
 
 export default function MyBatchesPage() {
+  const { ready } = useDashboardAccess();
   const [batches, setBatches] = useState([]);
   const [crops, setCrops] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -60,6 +62,7 @@ export default function MyBatchesPage() {
   const [processing, setProcessing] = useState(false);
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/batches/mine/list")
       .then((data) => {
@@ -79,7 +82,7 @@ export default function MyBatchesPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [ready]);
 
   function askAction(batch, type) {
     setPendingAction({ batch, type });

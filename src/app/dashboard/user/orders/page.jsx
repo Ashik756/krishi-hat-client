@@ -17,6 +17,7 @@ import { StatusBadge } from "@/components/status-badge";
 import { DashboardHeader } from "@/components/dashboard/page-header";
 import { FilterTabs } from "@/components/dashboard/filter-tabs";
 import { EmptyState } from "@/components/dashboard/empty-state";
+import { useDashboardAccess } from "@/components/layout/dashboard-access";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -71,6 +72,7 @@ function OrdersSkeleton() {
 }
 
 export default function BuyerOrdersPage() {
+  const { ready } = useDashboardAccess();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -79,6 +81,7 @@ export default function BuyerOrdersPage() {
   const [search, setSearch] = useState("");
 
   useEffect(() => {
+    if (!ready) return;
     let cancelled = false;
     apiFetch("/api/orders/my")
       .then((data) => {
@@ -97,7 +100,7 @@ export default function BuyerOrdersPage() {
     return () => {
       cancelled = true;
     };
-  }, [reloadKey]);
+  }, [reloadKey, ready]);
 
   function retry() {
     setLoading(true);
