@@ -33,9 +33,9 @@
   --color-ring: #1f4d36;
 
   /* Typography */
-  --font-display: var(--font-playfair), Georgia, serif;
-  --font-sans: var(--font-mulish), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-source-code), ui-monospace, monospace;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Shapes */
   --radius-sm: 6px;
