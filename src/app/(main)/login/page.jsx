@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
+import { FcGoogle } from "react-icons/fc";
 import { authClient } from "@/lib/auth-client";
 import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
@@ -105,6 +106,7 @@ function LoginForm() {
             </div>
 
             <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
+              <FcGoogle className="h-5 w-5" />
               Continue with Google
             </Button>
 

@@ -4,15 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
-  Home,
-  Leaf,
-  LogOut,
-  Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
-  User,
-  X,
-} from "lucide-react";
+  FaHouse,
+  FaLeaf,
+  FaRightFromBracket,
+  FaBars,
+  FaAnglesLeft,
+  FaAnglesRight,
+  FaUser,
+  FaXmark,
+} from "react-icons/fa6";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { DASHBOARD_MENUS } from "@/constants/dashboard-menu";
@@ -89,7 +89,7 @@ export default function DashboardShell({ children }) {
 
   const items = [
     ...(DASHBOARD_MENUS[role] || DASHBOARD_MENUS.user),
-    { label: "Profile", href: "/dashboard/profile", icon: User },
+    { label: "Profile", href: "/dashboard/profile", icon: FaUser },
   ];
   const activeItem = items.find((item) => isActive(pathname, item.href));
 
@@ -113,7 +113,7 @@ export default function DashboardShell({ children }) {
           {!collapsed && <Logo />}
           {collapsed && (
             <Link href="/" className="mx-auto text-primary" aria-label="KrishiHaat home">
-              <Leaf className="h-6 w-6" />
+              <FaLeaf className="h-6 w-6" />
             </Link>
           )}
           <button
@@ -122,7 +122,7 @@ export default function DashboardShell({ children }) {
             aria-label="Toggle sidebar"
             className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md text-muted-foreground hover:bg-surface-low"
           >
-            {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+            {collapsed ? <FaAnglesRight className="h-4 w-4" /> : <FaAnglesLeft className="h-4 w-4" />}
           </button>
         </div>
 
@@ -135,7 +135,7 @@ export default function DashboardShell({ children }) {
             className={cn("w-full text-muted-foreground", collapsed ? "px-0" : "justify-start")}
             title={collapsed ? "Log Out" : undefined}
           >
-            <LogOut className="h-4 w-4" />
+            <FaRightFromBracket className="h-4 w-4" />
             {!collapsed && "Log Out"}
           </Button>
         </div>
@@ -159,7 +159,7 @@ export default function DashboardShell({ children }) {
                 onClick={() => setMobileOpen(false)}
                 className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-md hover:bg-surface-low"
               >
-                <X className="h-4 w-4" />
+                <FaXmark className="h-4 w-4" />
               </button>
             </div>
             <NavLinks
@@ -173,7 +173,7 @@ export default function DashboardShell({ children }) {
                 onClick={handleLogout}
                 className="w-full justify-start text-muted-foreground"
               >
-                <LogOut className="h-4 w-4" />
+                <FaRightFromBracket className="h-4 w-4" />
                 Log Out
               </Button>
             </div>
@@ -190,7 +190,7 @@ export default function DashboardShell({ children }) {
               onClick={() => setMobileOpen(true)}
               className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md hover:bg-surface-low md:hidden"
             >
-              <Menu className="h-5 w-5" />
+              <FaBars className="h-5 w-5" />
             </button>
             <p className="hidden truncate text-sm text-muted-foreground sm:block">
               {role.charAt(0).toUpperCase() + role.slice(1)} Dashboard
@@ -203,7 +203,7 @@ export default function DashboardShell({ children }) {
               href="/"
               className="inline-flex h-9 items-center gap-1.5 rounded-md border border-border px-3 text-sm font-semibold text-foreground hover:bg-surface-low"
             >
-              <Home className="h-4 w-4" />
+              <FaHouse className="h-4 w-4" />
               <span className="hidden sm:inline">Home</span>
             </Link>
             <div className="flex items-center gap-2">

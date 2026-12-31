@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { FcGoogle } from "react-icons/fc";
 import { authClient } from "@/lib/auth-client";
 import { DISTRICTS } from "@/constants/districts";
 import { Logo } from "@/components/logo";
@@ -192,6 +193,7 @@ export default function RegisterPage() {
             </div>
 
             <Button type="button" variant="outline" className="w-full" onClick={handleGoogle}>
+              <FcGoogle className="h-5 w-5" />
               Continue with Google
             </Button>
 

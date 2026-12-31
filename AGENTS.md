@@ -49,7 +49,7 @@ Server:
 
 | Area | Technology |
 | :--- | :--- |
-| Frontend | Next.js 16 (App Router), React 19, JavaScript/JSX (no TypeScript), Tailwind CSS v4, shadcn/ui, Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), Lucide icons |
+| Frontend | Next.js 16 (App Router), React 19, JavaScript/JSX (no TypeScript), Tailwind CSS v4, shadcn/ui, Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), react-icons (all icons — do not add other icon libraries) |
 | Auth | BetterAuth (MongoDB adapter) + JWT (`jose` or `jsonwebtoken`), role-based access |
 | Backend | Node.js, Express.js (deployed on Vercel as a serverless function), MongoDB + Mongoose, JavaScript (ESM) |
 | Payment | SSLCommerz sandbox (init + validation APIs, `sslcommerz-lts` or direct HTTPS) |

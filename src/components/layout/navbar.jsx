@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Menu, X, LayoutDashboard, LogOut } from "lucide-react";
+import { FaBars, FaXmark, FaTableColumns, FaRightFromBracket } from "react-icons/fa6";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -92,7 +92,7 @@ export default function Navbar() {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem asChild>
                   <Link href={`/dashboard/${user.role || "user"}`}>
-                    <LayoutDashboard className="h-4 w-4" />
+                    <FaTableColumns className="h-4 w-4" />
                     Dashboard
                   </Link>
                 </DropdownMenuItem>
@@ -100,7 +100,7 @@ export default function Navbar() {
                   onClick={handleLogout}
                   className="text-destructive focus:text-destructive"
                 >
-                  <LogOut className="h-4 w-4" />
+                  <FaRightFromBracket className="h-4 w-4" />
                   Logout
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -123,7 +123,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen((open) => !open)}
           className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md text-foreground hover:bg-surface-low md:hidden"
         >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          {mobileOpen ? <FaXmark className="h-5 w-5" /> : <FaBars className="h-5 w-5" />}
         </button>
       </div>
 
