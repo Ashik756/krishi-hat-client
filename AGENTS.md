@@ -49,12 +49,13 @@ Server:
 
 | Area | Technology |
 | :--- | :--- |
-| Frontend | Next.js 16 (App Router), React 19, JavaScript, Tailwind CSS v4, Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), Lucide icons, Hero UI / Daisy UI / shadcn optional |
+| Frontend | Next.js 16 (App Router), React 19, JavaScript/JSX (no TypeScript), Tailwind CSS v4, shadcn/ui, Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), Lucide icons |
 | Auth | BetterAuth (MongoDB adapter) + JWT (`jose` or `jsonwebtoken`), role-based access |
-| Backend | Node.js, Express.js, MongoDB + Mongoose, JavaScript (ESM) |
+| Backend | Node.js, Express.js (deployed on Vercel as a serverless function), MongoDB + Mongoose, JavaScript (ESM) |
 | Payment | SSLCommerz sandbox (init + validation APIs, `sslcommerz-lts` or direct HTTPS) |
-| AI | Google Gemini API (`@google/genai`), server-side only |
-| Images | ImgBB upload or image URL |
+| AI | Google Gemini API (`@google/genai`), server-side only — one basic feature: Harvest Assistant chatbot |
+| Image upload | ImgBB direct upload via our own protected server endpoint (`POST /api/upload`, multer memory upload → ImgBB API); `IMGBB_API_KEY` stays server-side only |
+| Deployment | **Both client and server on Vercel** (server uses `api/index.js` + `vercel.json`; cache the Mongoose connection for serverless) |
 
 ## Design system (from the design zip)
 
@@ -214,8 +215,9 @@ Middleware rules (Challenge 2):
 - Clear system instruction (friendly farm-produce assistant, stays on topic).
 - Send real DB data where sensible (open batches / crop list) so answers are about KrishiHaat.
 - UI: loading state while thinking + friendly error message for failure or free-tier limit.
+- User decisions: plain `.js` / `.jsx` everywhere; Tailwind + shadcn/ui; light Motion animations; direct ImgBB upload; one basic AI feature (Harvest Assistant); both apps deployed on Vercel. Do not add optional features unless the user asks.
 - Reachable from navbar or right dashboard; README must describe the AI feature.
-- Planned: Harvest Assistant chatbot (buyer, public `/ai-assistant` or similar) recommending open batches; optional second feature: AI batch description writer on Add Batch.
+- Basic feature chosen: Harvest Assistant chatbot (recommends open batches from DB data; buyer-facing, via our `/api/ai/...` endpoint).
 
 ## Dashboard & page content requirements
 
@@ -235,22 +237,24 @@ Middleware rules (Challenge 2):
 
 Client (`.env.local`):
 - `NEXT_PUBLIC_API_URL` (deployed server base URL)
-- `NEXT_PUBLIC_BETTER_AUTH_URL` / app URL as needed by BetterAuth client (and any public ImgBB/upload key only if required)
+- `NEXT_PUBLIC_SITE_URL` (client app URL)
 
 Server (`.env`):
-- `PORT`, `MONGODB_URI`, `CLIENT_URL` (CORS + trusted origin)
-- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
-- `JWT_SECRET` (or BetterAuth JWT config), `JWT_EXPIRES_IN`
-- `SSLCOMMERZ_STORE_ID`, `SSLCOMMERZ_STORE_PASSWORD`, `SSLCOMMERZ_IS_LIVE=false`, `SERVER_URL` (deployed server URL for callbacks), `CLIENT_URL`
-- `GEMINI_API_KEY`
-- Optional: `IMGBB_API_KEY`, seed admin credentials (`ADMIN_EMAIL`, `ADMIN_PASSWORD`)
+- `PORT`, `NODE_ENV`, `MONGODB_URI`, `DB_NAME` (default `krishihaat`)
+- `CLIENT_URL` (CORS + trusted origin), `SERVER_URL` (SSLCommerz callbacks base)
+- `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (= **client URL**; `/api/auth/*` is rewritten from Next.js so cookies/OAuth stay first-party), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+- JWT: BetterAuth JWT plugin signs/verifies with the BetterAuth secret + JWKS (no separate `JWT_SECRET`)
+- `SSLCOMMERZ_STORE_ID`, `SSLCOMMERZ_STORE_PASSWORD`, `SSLCOMMERZ_IS_LIVE=false`
+- `GEMINI_API_KEY`, `GEMINI_MODEL`
+- `IMGBB_API_KEY` (server-side upload endpoint only)
+- Seed admin credentials (`ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME`)
 
 ## Build plan (12 steps — do them in order, one at a time)
 
 1. Client + server base setup, `.env`, DB connection.
 2. BetterAuth (with Google login), role, JWT and verify middleware.
 3. Navbar, Footer, Main layout, Dashboard layout, protected routes.
-4. **Deploy once now** (client + server) to catch CORS/cookie issues early.
+4. **Deploy once now** (both Vercel: client as Next.js project, server as Vercel serverless Express) to catch CORS/cookie issues early.
 5. Admin: crop CRUD + operator verification.
 6. Operator: create, edit, delete batch, status changes.
 7. Home, batches (search, filter, sort, pagination), details page.
