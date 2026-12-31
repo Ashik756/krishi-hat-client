@@ -13,6 +13,14 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 
+function sanitizeRedirect(value) {
+  if (typeof value !== "string" || !value.startsWith("/")) return "/dashboard";
+  if (value.startsWith("//") || value.startsWith("/\\")) return "/dashboard";
+  // Reject backslashes or control characters that browsers can normalize into a protocol-relative URL.
+  if (/[\\\u0000-\u001F]/.test(value)) return "/dashboard";
+  return value;
+}
+
 function LoginFallback() {
   return (
     <div className="flex items-center justify-center px-4 py-12 sm:py-16">
@@ -37,14 +45,14 @@ function LoginFallback() {
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const redirect = searchParams.get("redirect") || "";
+  const redirect = sanitizeRedirect(searchParams.get("redirect"));
   const { data: session, isPending } = authClient.useSession();
   const [form, setForm] = useState({ email: "", password: "" });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     if (!isPending && session) {
-      router.replace(redirect || "/dashboard");
+      router.replace(redirect);
     }
   }, [isPending, session, redirect, router]);
 
@@ -69,11 +77,11 @@ function LoginForm() {
       return;
     }
     toast.success("Logged in successfully");
-    router.replace(redirect || "/dashboard");
+    router.replace(redirect);
   }
 
   async function handleGoogle() {
-    const callbackURL = `${window.location.origin}${redirect || "/dashboard"}`;
+    const callbackURL = `${window.location.origin}${redirect}`;
     const { error } = await authClient.signIn.social({ provider: "google", callbackURL });
     if (error) toast.error(error.message || "Google login failed");
   }
