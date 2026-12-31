@@ -1,31 +1,40 @@
 "use client";
 
-import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
+import { Menu } from "@base-ui/react/menu";
 import { cn } from "@/lib/utils";
 
-export const DropdownMenu = DropdownMenuPrimitive.Root;
-export const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+export const DropdownMenu = Menu.Root;
 
-export function DropdownMenuContent({ className, sideOffset = 6, ...props }) {
+export function DropdownMenuTrigger({ className, ...props }) {
   return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        sideOffset={sideOffset}
-        className={cn(
-          "z-50 min-w-48 rounded-md border border-border bg-white p-1 shadow-card data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95",
-          className,
-        )}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
+    <Menu.Trigger
+      className={cn("cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+      {...props}
+    />
+  );
+}
+
+export function DropdownMenuContent({ className, align = "end", sideOffset = 6, ...props }) {
+  return (
+    <Menu.Portal>
+      <Menu.Positioner align={align} sideOffset={sideOffset} className="z-50">
+        <Menu.Popup
+          className={cn(
+            "min-w-48 origin-[var(--transform-origin)] rounded-md border border-border bg-white p-1 shadow-card outline-none transition-[transform,opacity] duration-150 data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0",
+            className,
+          )}
+          {...props}
+        />
+      </Menu.Positioner>
+    </Menu.Portal>
   );
 }
 
 export function DropdownMenuItem({ className, ...props }) {
   return (
-    <DropdownMenuPrimitive.Item
+    <Menu.Item
       className={cn(
-        "flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none focus:bg-surface-low data-[disabled]:pointer-events-none",
+        "flex cursor-pointer select-none items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none transition-colors data-highlighted:bg-surface-low data-disabled:pointer-events-none",
         className,
       )}
       {...props}
@@ -34,9 +43,9 @@ export function DropdownMenuItem({ className, ...props }) {
 }
 
 export function DropdownMenuLabel({ className, ...props }) {
-  return <DropdownMenuPrimitive.Label className={cn("px-2 py-1.5", className)} {...props} />;
+  return <div className={cn("px-2 py-1.5", className)} {...props} />;
 }
 
 export function DropdownMenuSeparator({ className, ...props }) {
-  return <DropdownMenuPrimitive.Separator className={cn("my-1 h-px bg-border", className)} {...props} />;
+  return <Menu.Separator className={cn("my-1 h-px bg-border", className)} {...props} />;
 }

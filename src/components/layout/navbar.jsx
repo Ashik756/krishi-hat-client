@@ -74,13 +74,8 @@ export default function Navbar() {
             <span className="h-9 w-9 animate-pulse rounded-full bg-surface-low" />
           ) : user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  aria-label="Account menu"
-                  className="cursor-pointer rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <UserAvatar user={user} />
-                </button>
+              <DropdownMenuTrigger aria-label="Account menu" className="rounded-full">
+                <UserAvatar user={user} />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>
@@ -90,11 +85,9 @@ export default function Navbar() {
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem asChild>
-                  <Link href={`/dashboard/${user.role || "user"}`}>
-                    <FaTableColumns className="h-4 w-4" />
-                    Dashboard
-                  </Link>
+                <DropdownMenuItem onClick={() => router.push(`/dashboard/${user.role || "user"}`)}>
+                  <FaTableColumns className="h-4 w-4" />
+                  Dashboard
                 </DropdownMenuItem>
                 <DropdownMenuItem
                   onClick={handleLogout}

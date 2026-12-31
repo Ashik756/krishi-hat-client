@@ -49,7 +49,7 @@ Server:
 
 | Area | Technology |
 | :--- | :--- |
-| Frontend | Next.js 16 (App Router), React 19, JavaScript/JSX (no TypeScript), Tailwind CSS v4, shadcn/ui, Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), react-icons (all icons — do not add other icon libraries) |
+| Frontend | Next.js 16 (App Router), React 19, JavaScript/JSX (no TypeScript), Tailwind CSS v4, shadcn/ui-style components on Base UI (`@base-ui/react` — no Radix), Motion (`motion` / framer-motion), Sonner (toasts), Recharts (admin chart), react-icons (all icons — do not add other icon libraries) |
 | Auth | BetterAuth (MongoDB adapter) + JWT (`jose` or `jsonwebtoken`), role-based access |
 | Backend | Node.js, Express.js (deployed on Vercel as a serverless function), MongoDB + Mongoose, JavaScript (ESM) |
 | Payment | SSLCommerz sandbox (init + validation APIs, `sslcommerz-lts` or direct HTTPS) |
@@ -215,7 +215,7 @@ Middleware rules (Challenge 2):
 - Clear system instruction (friendly farm-produce assistant, stays on topic).
 - Send real DB data where sensible (open batches / crop list) so answers are about KrishiHaat.
 - UI: loading state while thinking + friendly error message for failure or free-tier limit.
-- User decisions: plain `.js` / `.jsx` everywhere; Tailwind + shadcn/ui; light Motion animations; direct ImgBB upload; one basic AI feature (Harvest Assistant); both apps deployed on Vercel. Do not add optional features unless the user asks.
+- User decisions: plain `.js` / `.jsx` everywhere; Tailwind + shadcn/ui style on Base UI (`@base-ui/react`, do not use Radix); light Motion animations; direct ImgBB upload; one basic AI feature (Harvest Assistant); both apps deployed on Vercel. Do not add optional features unless the user asks.
 - Reachable from navbar or right dashboard; README must describe the AI feature.
 - Basic feature chosen: Harvest Assistant chatbot (recommends open batches from DB data; buyer-facing, via our `/api/ai/...` endpoint).
 

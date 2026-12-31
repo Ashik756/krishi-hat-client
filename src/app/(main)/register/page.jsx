@@ -135,12 +135,13 @@ export default function RegisterPage() {
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="district">District</Label>
-                  <Select id="district" value={form.district} onChange={update("district")}>
-                    <option value="">Select district</option>
-                    {DISTRICTS.map((d) => (
-                      <option key={d} value={d}>{d}</option>
-                    ))}
-                  </Select>
+                  <Select
+                    id="district"
+                    value={form.district}
+                    onValueChange={(value) => setForm((prev) => ({ ...prev, district: value }))}
+                    options={DISTRICTS}
+                    placeholder="Select district"
+                  />
                   <FieldError message={errors.district} />
                 </div>
               </div>
